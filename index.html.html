@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EV Care Pakistan - affordable electric vehicle battery health checks, diagnostics, maintenance and battery reports.">
+<title>EV Care Pakistan | EV Battery Health & Maintenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071311;--panel:#0d1d19;--panel2:#10251f;--green:#b7f34a;--green2:#8bd52b;--white:#f4f8f2;--muted:#a8b8ad;--line:rgba(183,243,74,.16);--shadow:0 20px 60px rgba(0,0,0,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.announcement{background:var(--green);color:#10200d;text-align:center;padding:8px 16px;font-size:12px;font-weight:800;letter-spacing:.08em}
+header{position:sticky;top:0;z-index:50;background:rgba(7,19,17,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-size:21px;font-weight:700;letter-spacing:-.7px}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:var(--green);color:#10200d;display:grid;place-items:center;font-size:22px}
+.logo span em{color:var(--green);font-style:normal}
+.nav-links{display:flex;gap:30px;align-items:center;color:#d4ded6;font-size:13px;font-weight:600}
+.nav-links a:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 21px;font-weight:800;font-size:13px;cursor:pointer;transition:.25s ease}
+.btn-primary{background:var(--green);color:#10200d;box-shadow:0 8px 25px rgba(183,243,74,.16)}
+.btn-primary:hover{background:#d0ff79;transform:translateY(-3px);box-shadow:0 13px 32px rgba(183,243,74,.25)}
+.btn-outline{border:1px solid rgba(255,255,255,.22);color:var(--white);background:transparent}
+.btn-outline:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{position:relative;padding:94px 0 82px;overflow:hidden;background:radial-gradient(ellipse at 78% 42%,rgba(118,190,49,.14),transparent 38%),radial-gradient(ellipse at 12% 10%,rgba(31,112,83,.18),transparent 35%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px}
+.eyebrow:before{content:"";width:25px;height:2px;background:var(--green)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.12;letter-spacing:-1.2px}
+h1{font-size:clamp(42px,5.3vw,68px);max-width:680px}
+h1 span{color:var(--green)}
+.hero-copy{color:var(--muted);max-width:550px;margin:23px 0 30px;font-size:16px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.trust-row{display:flex;gap:25px;margin-top:38px;flex-wrap:wrap}
+.trust-item{font-size:12px;color:#d2ddd4;display:flex;align-items:center;gap:8px}
+.tick{color:var(--green);font-weight:900}
+.visual{min-height:440px;position:relative;display:grid;place-items:center}
+.orbit{width:370px;height:370px;border:1px solid rgba(183,243,74,.22);border-radius:50%;position:absolute;animation:spin 24s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:9px;height:9px;background:var(--green);border-radius:50%;box-shadow:0 0 20px var(--green)}
+.orbit:before{top:50px;left:43px}.orbit:after{bottom:42px;right:38px}
+.orbit.two{width:300px;height:300px;border-style:dashed;animation-direction:reverse;animation-duration:35s}
+.battery-card{position:relative;width:min(350px,90%);padding:27px;border-radius:28px;background:linear-gradient(145deg,#173329,#0b1915);border:1px solid rgba(183,243,74,.28);box-shadow:0 35px 90px rgba(0,0,0,.45);transform:rotate(-4deg);animation:float 5s ease-in-out infinite}
+.battery-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em}
+.live{color:var(--green);display:flex;align-items:center;gap:6px}.live:before{content:"";width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green)}
+.battery-icon{margin:32px auto 20px;width:145px;height:82px;border:5px solid var(--green);border-radius:13px;position:relative;display:flex;align-items:center;padding:7px;box-shadow:0 0 35px rgba(183,243,74,.14)}
+.battery-icon:after{content:"";position:absolute;right:-13px;top:24px;width:8px;height:25px;background:var(--green);border-radius:0 5px 5px 0}
+.battery-fill{height:100%;width:84%;background:linear-gradient(90deg,#74bd27,var(--green));border-radius:5px;animation:charge 2.5s ease-in-out infinite alternate}
+.health{font-family:'Space Grotesk';font-size:44px;font-weight:700;text-align:center}.health span{color:var(--green);font-size:19px}
+.health-label{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.12em}
+.metric-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.metric{background:rgba(255,255,255,.045);padding:12px;border-radius:12px}.metric small{display:block;color:var(--muted);font-size:10px}.metric b{font-size:14px}
+.float-tag{position:absolute;background:#142820;border:1px solid var(--line);padding:12px 15px;border-radius:13px;font-size:11px;box-shadow:var(--shadow)}
+.float-tag strong{color:var(--green);display:block;font-size:15px}.tag-one{left:-5px;top:90px}.tag-two{right:-5px;bottom:65px}
+.section{padding:88px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 45px}.section-head .eyebrow{justify-content:center}.section-head h2{font-size:clamp(30px,4vw,44px)}.section-head p{color:var(--muted);margin-top:14px;font-size:14px}
+.stats{background:#0b1915;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);padding:25px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}.stat strong{font:700 23px 'Space Grotesk';color:var(--green);display:block}.stat span{font-size:11px;color:var(--muted)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service-card{padding:27px;border:1px solid rgba(255,255,255,.08);border-radius:19px;background:linear-gradient(145deg,#10231d,#0a1713);transition:.3s;position:relative;overflow:hidden}
+.service-card:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(183,243,74,.05);right:-50px;bottom:-55px;transition:.3s}
+.service-card:hover{transform:translateY(-7px);border-color:rgba(183,243,74,.42);box-shadow:var(--shadow)}.service-card:hover:after{transform:scale(1.8)}
+.service-icon{width:48px;height:48px;border-radius:14px;background:rgba(183,243,74,.1);display:grid;place-items:center;font-size:23px;margin-bottom:20px}
+.service-card h3{font-size:18px;margin-bottom:10px;letter-spacing:-.4px}.service-card p{font-size:12px;color:var(--muted);min-height:58px}.service-link{display:inline-block;color:var(--green);font-size:12px;font-weight:800;margin-top:18px}
+.pricing{background:linear-gradient(180deg,#0b1915,#071311)}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;align-items:stretch}
+.price-card{background:#10221c;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:25px 21px;position:relative;transition:.3s}
+.price-card.featured{border-color:var(--green);background:linear-gradient(160deg,#1b3528,#10221c);transform:translateY(-8px)}
+.price-card:hover{transform:translateY(-8px);border-color:var(--green)}
+.price-label{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.price{font:700 32px 'Space Grotesk';margin:14px 0 5px}.price small{font:500 11px 'DM Sans';color:var(--muted)}
+.price-desc{color:var(--muted);font-size:11px;min-height:40px}
+.price-card ul{list-style:none;margin:23px 0 25px;display:grid;gap:12px}.price-card li{font-size:11px;color:#d5dfd7;display:flex;gap:8px}.price-card li:before{content:"✓";color:var(--green);font-weight:900}
+.price-card .btn{width:100%;padding:11px 10px;font-size:11px}
+.price-note{font-size:11px;color:var(--muted);text-align:center;margin-top:27px}
+.popular{position:absolute;top:-12px;right:18px;background:var(--green);color:#10200d;border-radius:20px;padding:5px 10px;font-size:9px;font-weight:900;letter-spacing:.08em}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{padding:22px 19px;border-left:1px solid var(--line);counter-increment:step}.step:before{content:"0" counter(step);font:700 26px 'Space Grotesk';color:var(--green);display:block;margin-bottom:23px}.step h3{font-size:16px;margin-bottom:9px}.step p{font-size:12px;color:var(--muted)}
+.why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+.why-visual{background:radial-gradient(circle at center,rgba(183,243,74,.15),transparent 60%),#0d2019;border:1px solid var(--line);border-radius:25px;min-height:330px;display:grid;place-items:center;position:relative;overflow:hidden}
+.big-bolt{font-size:120px;color:var(--green);filter:drop-shadow(0 0 35px rgba(183,243,74,.25));animation:pulse 2.4s ease-in-out infinite}
+.why-visual small{position:absolute;bottom:23px;color:var(--muted);font-size:10px;letter-spacing:.13em}
+.why-copy h2{font-size:clamp(30px,4vw,42px);margin-bottom:17px}.why-copy>p{font-size:13px;color:var(--muted);margin-bottom:24px}
+.benefit{display:flex;gap:13px;margin:16px 0}.benefit-icon{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(183,243,74,.12);color:var(--green);display:grid;place-items:center}.benefit h3{font-size:14px;margin-bottom:4px}.benefit p{font-size:11px;color:var(--muted)}
+.booking{background:radial-gradient(ellipse at 15% 50%,rgba(93,160,52,.12),transparent 40%),#0b1915}
+.booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}
+.booking-copy h2{font-size:clamp(30px,4vw,43px);margin-bottom:17px}.booking-copy p{color:var(--muted);font-size:13px;margin-bottom:25px}
+.contact-line{display:flex;gap:12px;align-items:center;margin:16px 0;color:#dbe6dc;font-size:12px}.contact-line span:first-child{width:34px;height:34px;display:grid;place-items:center;background:rgba(183,243,74,.1);border-radius:10px;color:var(--green)}
+.booking-form{padding:30px;background:#10231d;border:1px solid rgba(255,255,255,.09);border-radius:22px;box-shadow:var(--shadow)}
+.form-title{font:700 21px 'Space Grotesk';margin-bottom:6px}.form-sub{font-size:11px;color:var(--muted);margin-bottom:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field.full{grid-column:1/-1}.field label{display:block;font-size:10px;color:#c7d4ca;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;background:#091812;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px;color:white;outline:none;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}.field select option{background:#10231d}.field textarea{min-height:80px;resize:vertical}.booking-form button{width:100%;margin-top:18px}
+.form-hint{font-size:10px;color:var(--muted);margin-top:11px;text-align:center}
+.faq-list{max-width:800px;margin:auto;display:grid;gap:11px}.faq-item{background:#0e2019;border:1px solid rgba(255,255,255,.07);border-radius:13px;overflow:hidden}.faq-q{width:100%;background:none;color:white;border:0;padding:18px 20px;text-align:left;display:flex;justify-content:space-between;gap:15px;font-weight:700;font-size:13px;cursor:pointer}.faq-q span:last-child{color:var(--green);font-size:18px}.faq-a{display:none;padding:0 20px 18px;color:var(--muted);font-size:12px}.faq-item.open .faq-a{display:block}.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+.cta{padding:60px 0}.cta-inner{padding:42px;background:linear-gradient(110deg,#b7f34a,#83cf2a);color:#10200d;border-radius:25px;display:flex;justify-content:space-between;align-items:center;gap:25px}.cta-inner h2{font-size:clamp(25px,3.5vw,38px);max-width:600px}.cta-inner p{font-size:12px;margin-top:8px;color:#29421b}.cta-inner .btn{background:#10200d;color:white;white-space:nowrap}
+footer{background:#050d0b;padding:55px 0 25px;border-top:1px solid rgba(255,255,255,.06)}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px}.footer-about p{font-size:11px;color:var(--muted);max-width:320px;margin-top:15px}.footer-col h3{font:700 13px 'DM Sans';margin-bottom:15px}.footer-col a,.footer-col p{display:block;color:var(--muted);font-size:11px;margin:10px 0}.footer-col a:hover{color:var(--green)}.copyright{border-top:1px solid rgba(255,255,255,.08);margin-top:35px;padding-top:20px;color:#829188;font-size:10px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:80;width:58px;height:58px;border-radius:50%;background:#25d366;color:white;display:grid;place-items:center;font-size:27px;box-shadow:0 8px 28px rgba(37,211,102,.3);transition:.25s}.whatsapp-float:hover{transform:translateY(-5px) scale(1.05)}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(-2deg)}}@keyframes charge{from{width:72%}to{width:88%}}@keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.09);opacity:1}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:20px}.hero-copy{max-width:650px}.visual{min-height:390px}.services-grid{grid-template-columns:repeat(2,1fr)}.pricing-grid{grid-template-columns:repeat(2,1fr);row-gap:25px}.steps-grid{grid-template-columns:repeat(2,1fr)}.why-grid,.booking-grid{grid-template-columns:1fr;gap:35px}.why-visual{min-height:260px}.booking-copy{max-width:600px}}
+@media(max-width:650px){.container{width:min(100% - 30px,1160px)}.nav{height:66px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#0b1915;padding:20px;flex-direction:column;align-items:stretch;gap:18px;border-bottom:1px solid var(--line)}.nav-links.show{display:flex}.nav-links .btn{width:100%}.nav>.btn{display:none}.hero{padding:65px 0 55px}.hero-grid{gap:0}h1{font-size:43px}.hero-copy{font-size:14px}.visual{min-height:350px;transform:scale(.88);margin:-5px -20px}.orbit{width:320px;height:320px}.orbit.two{width:260px;height:260px}.tag-one{left:-8px}.tag-two{right:-8px}.section{padding:65px 0}.stats-grid{gap:8px}.stat strong{font-size:19px}.stat span{font-size:9px}.services-grid{grid-template-columns:1fr}.service-card p{min-height:0}.pricing-grid{grid-template-columns:1fr}.price-card.featured{transform:none}.steps-grid{grid-template-columns:1fr 1fr;gap:10px}.step{padding:15px 12px}.step:before{margin-bottom:13px}.why-visual{min-height:220px}.big-bolt{font-size:90px}.booking-form{padding:21px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cta-inner{padding:30px 23px;align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr}.footer-about{grid-column:1/-1}.copyright{font-size:9px}.trust-row{gap:13px}.trust-item{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="announcement">EV BATTERY CARE, MADE SIMPLE · SERVING ELECTRIC BIKE & SCOOTER OWNERS</div>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home"><span class="logo-mark">⚡</span><span>EV CARE <em>PAKISTAN</em></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#about">Why EV Care</a><a href="#faq">FAQs</a>
+      <a class="btn btn-primary" href="#booking">Book a Checkup ↗</a>
+    </nav>
+    <a class="btn btn-primary" href="#booking">Book a Checkup ↗</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="reveal">
+   <div class="eyebrow">Smarter care for your EV</div>
+   <h1>Know your battery.<br><span>Drive with confidence.</span></h1>
+   <p class="hero-copy">Affordable electric vehicle battery health checks, diagnostics and maintenance guidance — helping you understand your battery before small issues become costly problems.</p>
+   <div class="hero-actions"><a class="btn btn-primary" href="#booking">Book Battery Check <span>→</span></a><a class="btn btn-outline" href="#services">Explore Services</a></div>
+   <div class="trust-row"><div class="trust-item"><span class="tick">✓</span> Clear health reports</div><div class="trust-item"><span class="tick">✓</span> Practical guidance</div><div class="trust-item"><span class="tick">✓</span> Safety-first approach</div></div>
+  </div>
+  <div class="visual reveal">
+   <div class="orbit"></div><div class="orbit two"></div>
+   <div class="float-tag tag-one"><strong>Battery insights</strong>Understand performance</div>
+   <div class="float-tag tag-two"><strong>Early checks</strong>Spot possible issues</div>
+   <div class="battery-card">
+    <div class="battery-top"><span>EV BATTERY STATUS</span><span class="live">DIAGNOSTIC CONCEPT</span></div>
+    <div class="battery-icon"><div class="battery-fill"></div></div>
+    <div class="health">84<span>%*</span></div><div class="health-label">ILLUSTRATIVE HEALTH DISPLAY</div>
+    <div class="metric-row"><div class="metric"><small>Battery check</small><b>Available</b></div><div class="metric"><small>Health report</small><b>Easy to read</b></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="stats"><div class="container stats-grid">
+ <div class="stat"><strong>Simple</strong><span>Easy-to-understand battery reports</span></div>
+ <div class="stat"><strong>Affordable</strong><span>Clearly listed starting prices</span></div>
+ <div class="stat"><strong>Safety-first</strong><span>Specialist work by trained technicians</span></div>
+</div></section>
+
+<section class="section" id="services"><div class="container">
+ <div class="section-head reveal"><div class="eyebrow">What we do</div><h2>Battery care that makes sense.</h2><p>Get useful checks and guidance for your electric bike or scooter, all in one place.</p></div>
+ <div class="services-grid">
+  <article class="service-card reveal"><div class="service-icon">🔋</div><h3>Battery Health Checkup</h3><p>Check available battery condition and diagnostic information to understand its current performance.</p><a class="service-link" href="#booking" data-service="Battery Health Checkup">Book this service →</a></article>
+  <article class="service-card reveal"><div class="service-icon">📊</div><h3>Detailed Battery Report</h3><p>Receive a simple report explaining the observed battery condition and recommended next steps.</p><a class="service-link" href="#booking" data-service="Detailed Battery Report">Book this service →</a></article>
+  <article class="service-card reveal"><div class="service-icon">🛠️</div><h3>Basic Maintenance</h3><p>Get a basic inspection and practical maintenance guidance for battery care and charging habits.</p><a class="service-link" href="#booking" data-service="Basic Maintenance">Book this service →</a></article>
+  <article class="service-card reveal"><div class="service-icon">⚡</div><h3>Charging System Inspection</h3><p>Discuss charging concerns and request an inspection of compatible charging equipment and connections.</p><a class="service-link" href="#booking" data-service="Charging System Inspection">Book this service →</a></article>
+  <article class="service-card reveal"><div class="service-icon">🧭</div><h3>Battery Problem Diagnosis</h3><p>Investigate concerns such as reduced range, unusual heating or charging problems using suitable equipment.</p><a class="service-link" href="#booking" data-service="Battery Problem Diagnosis">Book this service →</a></article>
+  <article class="service-card reveal"><div class="service-icon">🔄</div><h3>Replacement Guidance</h3><p>Understand when replacement may be needed and compare suitable battery options with guidance.</p><a class="service-link" href="#booking" data-service="Battery Replacement Guidance">Book this service →</a></article>
+ </div>
+</div></section>
+
+<section class="section pricing" id="pricing"><div class="container">
+ <div class="section-head reveal"><div class="eyebrow">Straightforward pricing</div><h2>Choose the right battery care.</h2><p>Proposed starter prices in Pakistani Rupees. Final charges are confirmed after we understand your vehicle and service needs.</p></div>
+ <div class="pricing-grid">
+  <article class="price-card reveal"><div class="price-label">Starter check</div><div class="price">Rs. 500</div><div class="price-desc">For a basic battery health checkup.</div><ul><li>Initial battery check</li><li>Basic condition overview</li><li>Next-step guidance</li></ul><a class="btn btn-outline" href="#booking" data-service="Battery Health Checkup">Book this plan</a></article>
+  <article class="price-card featured reveal"><span class="popular">POPULAR</span><div class="price-label">Basic care</div><div class="price">Rs. 1,000</div><div class="price-desc">For basic maintenance and inspection.</div><ul><li>Basic maintenance inspection</li><li>Charging care guidance</li><li>Recommended actions</li></ul><a class="btn btn-primary" href="#booking" data-service="Basic Maintenance">Book this plan</a></article>
+  <article class="price-card reveal"><div class="price-label">Detailed insight</div><div class="price">Rs. 1,500</div><div class="price-desc">For customers who want a written report.</div><ul><li>Detailed battery report</li><li>Available diagnostic findings</li><li>Maintenance recommendations</li></ul><a class="btn btn-outline" href="#booking" data-service="Detailed Battery Report">Book this plan</a></article>
+  <article class="price-card reveal"><div class="price-label">Monthly care</div><div class="price">Rs. 2,000<small> / month</small></div><div class="price-desc">A proposed recurring maintenance package.</div><ul><li>Periodic maintenance check</li><li>Battery care guidance</li><li>Priority booking request</li></ul><a class="btn btn-outline" href="#booking" data-service="Monthly Maintenance Package">Book this plan</a></article>
+ </div>
+ <p class="price-note">*These are proposed example prices from the business plan, not verified market rates. Parts, battery repairs, replacement batteries, travel and any additional diagnostics are quoted separately after inspection. Monthly package inclusions should be confirmed before launch.</p>
+</div></section>
+
+<section class="section" id="how"><div class="container">
+ <div class="section-head reveal"><div class="eyebrow">Easy process</div><h2>From concern to clear next step.</h2><p>A simple process designed to help EV owners understand what is happening with their battery.</p></div>
+ <div class="steps-grid">
+  <div class="step reveal"><h3>Book your visit</h3><p>Send your vehicle details and preferred time through WhatsApp.</p></div>
+  <div class="step reveal"><h3>Battery testing</h3><p>A technician uses suitable equipment to check available battery information.</p></div>
+  <div class="step reveal"><h3>Understand the result</h3><p>We explain the findings in a simple battery health report.</p></div>
+  <div class="step reveal"><h3>Choose your next step</h3><p>Get maintenance recommendations or replacement guidance if needed.</p></div>
+ </div>
+</div></section>
+
+<section class="section" id="about"><div class="container why-grid">
+ <div class="why-visual reveal"><div class="big-bolt">ϟ</div><small>BETTER INFORMATION. SMARTER EV CARE.</small></div>
+ <div class="why-copy reveal"><div class="eyebrow">Why EV Care Pakistan</div><h2>Don't replace your battery without understanding the problem.</h2><p>A drop in mileage does not always mean you need a new battery. A proper check can help identify whether the concern may relate to battery condition, charging or another component.</p>
+  <div class="benefit"><div class="benefit-icon">✓</div><div><h3>Understand your battery</h3><p>Get a clear explanation of the findings instead of confusing technical terms.</p></div></div>
+  <div class="benefit"><div class="benefit-icon">✓</div><div><h3>Make informed decisions</h3><p>Know the recommended next step before spending on a repair or replacement.</p></div></div>
+  <div class="benefit"><div class="benefit-icon">✓</div><div><h3>Care with safety in mind</h3><p>Internal battery repairs and high-voltage work must be handled only by trained technicians with proper safety equipment.</p></div></div>
+ </div>
+</div></section>
+
+<section class="section booking" id="booking"><div class="container booking-grid">
+ <div class="booking-copy reveal"><div class="eyebrow">Let's get started</div><h2>Book your battery check on WhatsApp.</h2><p>Fill in the short form and tap the button. Your booking details will be prepared in WhatsApp so you can send them directly to our team.</p>
+  <div class="contact-line"><span>◷</span><div><b>Appointment-based service</b><br><small>Confirm date and time on WhatsApp</small></div></div>
+  <div class="contact-line"><span>📍</span><div><b>Pakistan</b><br><small>Service area and workshop location to be confirmed</small></div></div>
+  <div class="contact-line"><span>💬</span><div><b>WhatsApp booking</b><br><small>Ask about availability and final charges</small></div></div>
+ </div>
+ <form class="booking-form reveal" id="bookingForm">
+  <div class="form-title">Request an appointment</div><div class="form-sub">Share your details — we'll open a ready-to-send WhatsApp message.</div>
+  <div class="form-grid">
+   <div class="field"><label for="customerName">Your name *</label><input id="customerName" required placeholder="Enter your name"></div>
+   <div class="field"><label for="phone">Phone number *</label><input id="phone" required type="tel" placeholder="03XX XXXXXXX"></div>
+   <div class="field"><label for="vehicle">Vehicle type *</label><select id="vehicle" required><option value="">Select vehicle</option><option>Electric Bike</option><option>Electric Scooter</option><option>Electric Car</option><option>Other EV</option></select></div>
+   <div class="field"><label for="model">Company / model</label><input id="model" placeholder="e.g. Jolta, Evee, etc."></div>
+   <div class="field full"><label for="service">Service required *</label><select id="service" required><option value="">Select a service</option><option>Battery Health Checkup — Rs. 500</option><option>Basic Maintenance — Rs. 1,000</option><option>Detailed Battery Report — Rs. 1,500</option><option>Monthly Maintenance Package — Rs. 2,000</option><option>Charging System Inspection — quote after inspection</option><option>Battery Problem Diagnosis — quote after inspection</option><option>Battery Replacement Guidance — quote after inspection</option></select></div>
+   <div class="field"><label for="date">Preferred date</label><input id="date" type="date"></div>
+   <div class="field"><label for="city">City / area</label><input id="city" placeholder="Your city or area"></div>
+   <div class="field full"><label for="problem">Tell us about the issue</label><textarea id="problem" placeholder="e.g. Battery range has decreased, charging issue, heating, etc."></textarea></div>
+  </div>
+  <button class="btn btn-primary" type="submit">Continue to WhatsApp <span>↗</span></button>
+  <p class="form-hint">No payment is taken on this website. Appointment and final price are confirmed directly.</p>
+ </form>
+</div></section>
+
+<section class="section" id="faq"><div class="container">
+ <div class="section-head reveal"><div class="eyebrow">Quick answers</div><h2>Frequently asked questions.</h2><p>Need more details? Send us your question on WhatsApp.</p></div>
+ <div class="faq-list reveal">
+  <div class="faq-item"><button class="faq-q">Which vehicles can I bring? <span>＋</span></button><div class="faq-a">The initial service is designed for electric bikes and scooters. Electric car services can be added as the business expands and suitable diagnostic tools and trained technicians are available.</div></div>
+  <div class="faq-item"><button class="faq-q">Will the battery health check tell me the exact remaining battery life? <span>＋</span></button><div class="faq-a">A check can provide an indication based on available diagnostic data and test results. Exact future battery life cannot be guaranteed because it depends on usage, charging habits, temperature and battery condition.</div></div>
+  <div class="faq-item"><button class="faq-q">Are battery replacement costs included in the listed prices? <span>＋</span></button><div class="faq-a">No. Listed prices are for the stated service only. Replacement batteries, parts and major repairs are quoted separately after assessment.</div></div>
+  <div class="faq-item"><button class="faq-q">Can I book through WhatsApp? <span>＋</span></button><div class="faq-a">Yes. Complete the booking form and press “Continue to WhatsApp”. Your details will be added to a message for you to review and send.</div></div>
+  <div class="faq-item"><button class="faq-q">Do you repair damaged battery packs? <span>＋</span></button><div class="faq-a">Any internal battery repair must first be assessed and may only be performed by appropriately trained technicians using suitable safety equipment. Not every battery is repairable.</div></div>
+ </div>
+</div></section>
+
+<section class="cta"><div class="container"><div class="cta-inner reveal"><div><h2>Your EV battery deserves a little attention.</h2><p>Start with a simple check and get clearer information about your battery.</p></div><a class="btn" href="#booking">Book your checkup ↗</a></div></div></section>
+</main>
+
+<footer><div class="container">
+ <div class="footer-grid">
+  <div class="footer-about"><a class="logo" href="#home"><span class="logo-mark">⚡</span><span>EV CARE <em>PAKISTAN</em></span></a><p>Helping electric vehicle owners understand battery condition, explore maintenance options and make informed decisions.</p></div>
+  <div class="footer-col"><h3>Explore</h3><a href="#services">Our Services</a><a href="#pricing">Pricing</a><a href="#how">How It Works</a><a href="#faq">FAQs</a></div>
+  <div class="footer-col"><h3>Get in touch</h3><p>Pakistan · Appointment based</p><a href="#booking">Book through WhatsApp</a><p>Business hours: Confirm on booking</p></div>
+ </div>
+ <div class="copyright"><span>© <span id="year"></span> EV Care Pakistan. All rights reserved.</span><span>Battery care with clarity.</span></div>
+</div></footer>
+
+<a class="whatsapp-float" id="whatsappFloat" href="#" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">☏</a>
+<script>
+// IMPORTANT: Replace this demo number with your real WhatsApp number.
+// Use country code and number only: Pakistan example format 923001234567 (no +, spaces or dashes).
+const WHATSAPP_NUMBER = "923001234567";
+
+function openWhatsApp(message){
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+document.getElementById("whatsappFloat").addEventListener("click", function(e){
+  e.preventDefault();
+  openWhatsApp("Assalam-o-Alaikum! I want to ask about EV battery health and maintenance services. Please share details.");
+});
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const vehicle = document.getElementById("vehicle").value;
+  const model = document.getElementById("model").value.trim() || "Not provided";
+  const service = document.getElementById("service").value;
+  const date = document.getElementById("date").value || "Flexible";
+  const city = document.getElementById("city").value.trim() || "Not provided";
+  const problem = document.getElementById("problem").value.trim() || "Not specified";
+  const message = `Assalam-o-Alaikum EV Care Pakistan! I would like to request an appointment.\n\nName: ${name}\nMy phone: ${phone}\nVehicle: ${vehicle}\nCompany / Model: ${model}\nService: ${service}\nPreferred date: ${date}\nCity / Area: ${city}\nIssue details: ${problem}\n\nPlease confirm availability and final charges. Thank you.`;
+  openWhatsApp(message);
+});
+document.querySelectorAll("[data-service]").forEach(link=>{
+  link.addEventListener("click",()=>{
+    const value=link.getAttribute("data-service");
+    const select=document.getElementById("service");
+    const option=[...select.options].find(o=>o.text.toLowerCase().startsWith(value.toLowerCase()));
+    if(option) select.value=option.value;
+  });
+});
+document.querySelectorAll(".faq-q").forEach(q=>q.addEventListener("click",()=>q.parentElement.classList.toggle("open")));
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("show"));
+document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("show")));
+document.getElementById("year").textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
